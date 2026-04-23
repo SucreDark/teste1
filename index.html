@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mélanie</title>
+
+<style>
+    .snake {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: #00ffcc;
+    border-radius: 8px;
+    z-index: 999;
+}
+
+.food {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    background: red;
+    border-radius: 50%;
+    z-index: 999;
+}
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    font-family: ", sans-serif;
+
+    color: white;
+    position: relative;
+
+    background: linear-gradient(-45deg,#ff0101, #005d88, #470386, #59595a);
+    background-size: 400% 400%;
+    animation: bg 12s ease infinite;
+}
+
+@keyframes bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+h1, .cyber-btn {
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 100px;
+    color: white;
+    -webkit-text-stroke: 3px black;
+    text-shadow: 0 0 20px #ff0000;
+    z-index: 10;
+}
+
+.cyber-btn {
+    padding: 18px 40px;
+    font-size: 18px;
+    color: #00ffcc;
+    background: transparent;
+    border: 2px solid #00ffcc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cyber-btn:hover {
+    background: #00ffcc;
+    color: black;
+    transform: scale(1.1);
+}
+
+/* 👾 stickers */
+.floating {
+    position: absolute;
+    width: 150px;
+    pointer-events: none;
+    z-index: 1;
+    animation-fill-mode: both;
+}
+
+/* animations */
+@keyframes float1 {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(400px,100px); }
+    100% { transform: translate(0,0); }
+}
+
+@keyframes float2 {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-200px,100px); }
+    100% { transform: translate(0,0); }
+}
+
+@keyframes moveF3 {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(120vw);
+    }
+}
+
+@keyframes float4 {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-120px,-180px); }
+    100% { transform: translate(0,0); }
+}
+
+/* positions */
+.f1 { top: 5%; left: 5%; animation: float1 17s infinite alternate; } /*mario*/
+.f2 { top: 55%; left: 10%; animation: float2 14s infinite alternate; } /*navi*/
+.f3 {
+    position: absolute;
+    top: 84%;
+    left: -200px; /* démarre hors écran */
+
+    width: 180px;
+
+    animation: moveF3 5s linear infinite;
+} /*fail connection*/
+.f4 { top: 35%; left: 45%; animation: float4 15s infinite alternate; } /*fantome rose*/
+.f5 {
+    position: absolute;
+    top: 88%;
+    left: -800px; /* démarre hors écran */
+
+    width: 180px;
+
+    animation: moveF3 5s linear infinite;
+} /*yoshi*/
+.f6 { top: 65%; left: 20%; animation: float2 16s infinite alternate; } /*piece B*/
+.f7 { top: 55%; left: 10%; animation: float2 12s infinite alternate; }
+.f7 {
+    bottom: 10px;
+    right:80px;
+    top: 500px;
+    left: auto;
+
+    width: 300px;
+} /*fee*/
+.f8 { top: 15%; left: 75%; animation: float1 16s infinite alternate; } /*piece H*/
+
+</style>
+</head>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<body>
+
+<h1>Merci pour l'immersion</h1>
+
+<div class="buttons">
+<button class="cyber-btn" onclick="alert('Il sert à rien mais il fonctionne ^^')">
+    The Button 🛎️
+</button>
+
+<button class="cyber-btn" onclick="startSnake()">Snake 🐍</button>
+</div>
+
+<!-- 👾 personnages -->
+<img class="floating f1" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExa202azhseWM0c2dzZGRkdmk5cXRjNXEwMGFlaWhla3lsd3V2eWo2byZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/NeINOsLLPNP6U/giphy.gif">
+<img class="floating f2" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnAxb2V6Mzc4emFtb2NqMHB1bHhla3Fhanc2dmhqaGUzNzR0c2VrcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/VFkBW7OGLANFsKCyJS/giphy.gif">
+<img class="floating f3" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN2YmRyaTNoZXozcm5hNnRkaHpncWx6eTBveGZ3dXNsZjh2NmZtbyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/IMDUAPmghzu2bxNY2K/giphy.gif">
+<img class="floating f4" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjd1OHpncmNybXNwZGJ4NHFzY3R3MXoyNXVtMnhnYmo5MGs3aWR6aiZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/RAGUpYLsOX2Pm/giphy.gif">
+<img class="floating f5" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcThscHg2MzRmdHZ6bnJydm5mdm00amZyaGszNzkxMGE4bWdmM2RzcyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/OzhU5Yn4bTemY/giphy.gif">
+<img class="floating f6" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cGc4dXBsNWR4bzloYWdtemw2ZHM0cTJicTJqemw4dzQzc25kM29xNCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/QZJ8UcjU5VfFwCIkUN/giphy.gif">
+<img class="floating f7" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGNldnZxbnI0djR4dWdrZmYwamNoNXMzeWV3ZGFjYmE0NDE2dHZwcyZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/8yGKPxtD88GZcd7eZB/giphy.gif">
+<img class="floating f8" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3enA3NWVzOHJyZGNtOHV4cnN6YnI5andqOWVuaTY0ZGNsMXgzaHhuMCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/QZJ8UcjU5VfFwCIkUN/giphy.gif">
+
+<script>
+
+/* SNAKE GAME */
+let snake = [];
+let direction = "right";
+let food;
+let loop;
+
+function startSnake() {
+
+    document.querySelectorAll(".snake, .food").forEach(e => e.remove());
+
+    snake = [];
+
+    for (let i = 0; i < 5; i++) {
+        let part = document.createElement("div");
+        part.className = "snake";
+        document.body.appendChild(part);
+
+        snake.push({
+            el: part,
+            x: 200 - i * 40,
+            y: 200
+        });
+    }
+
+    spawnFood();
+
+    document.onkeydown = (e) => {
+        if (e.key === "ArrowUp") direction = "up";
+        if (e.key === "ArrowDown") direction = "down";
+        if (e.key === "ArrowLeft") direction = "left";
+        if (e.key === "ArrowRight") direction = "right";
+    };
+
+    clearInterval(loop);
+    loop = setInterval(updateSnake, 120);
+}
+
+function spawnFood() {
+    if (food) food.remove();
+
+    food = document.createElement("div");
+    food.className = "food";
+
+    food.style.left = Math.random() * (window.innerWidth - 40) + "px";
+    food.style.top = Math.random() * (window.innerHeight - 40) + "px";
+
+    document.body.appendChild(food);
+}
+
+function updateSnake() {
+
+    let head = snake[0];
+
+    let newX = head.x;
+    let newY = head.y;
+
+    if (direction === "right") newX += 40;
+    if (direction === "left") newX -= 40;
+    if (direction === "up") newY -= 40;
+    if (direction === "down") newY += 40;
+
+    let prev = {x: newX, y: newY};
+
+    for (let i = 0; i < snake.length; i++) {
+        let temp = {x: snake[i].x, y: snake[i].y};
+
+        snake[i].x = prev.x;
+        snake[i].y = prev.y;
+
+        snake[i].el.style.left = snake[i].x + "px";
+        snake[i].el.style.top = snake[i].y + "px";
+
+        prev = temp;
+    }
+
+    if (Math.abs(newX - parseInt(food.style.left)) < 40 &&
+        Math.abs(newY - parseInt(food.style.top)) < 40) {
+
+        growSnake();
+        spawnFood();
+    }
+}
+
+function growSnake() {
+    let part = document.createElement("div");
+    part.className = "snake";
+
+    let last = snake[snake.length - 1];
+
+    snake.push({
+        el: part,
+        x: last.x,
+        y: last.y
+    });
+
+    document.body.appendChild(part);
+}
+
+</script>
+
+</body>
+</html>
